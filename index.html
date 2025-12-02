@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitación a la Fiesta de la Virgen de Juquila</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* Fondo en tonos rosados */
+            background-image: linear-gradient(to top, #fdd5e1 0%, #fbc2eb 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Para evitar scroll durante la animación */
+        }
+
+        .envelope-wrapper {
+            position: relative;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 200px;
+            background-color: #f0e4d7;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 1s ease;
+        }
+
+        .flap {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            background-color: #f0e4d7;
+            top: 0;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            transform-origin: top;
+            transition: transform 1s ease;
+            border-bottom: 1px solid #d4b790;
+        }
+
+        .flap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 100px solid #e0c5a0;
+        }
+
+        .invitation {
+            background-color: rgba(255, 255, 255, 0.95); /* Fondo blanco semi-transparente para legibilidad */
+            border: 2px solid #e0c5a0;
+            border-radius: 10px;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            position: absolute;
+            top: 50%; /* Posicionamiento para centrado vertical */
+            transition: all 1s ease;
+            transform: translateY(10px);
+            opacity: 0;
+            visibility: hidden;
+            z-index: -1;
+        }
+
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-wrapper.open .invitation {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-50%); /* Ajuste final para centrado vertical */
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .envelope {
+            background-color: transparent;
+            box-shadow: none;
+        }
+
+        .open-button {
+            font-family: 'Playfair Display', serif;
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .open-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .envelope-wrapper.open .open-button {
+            display: none;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d63384; /* Tono rosado */
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #4a4a4a;
+            font-size: 1.3em;
+            margin-top: 0;
+        }
+        p {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+        .details {
+            background-color: #fef8f0;
+            border: 1px dashed #d4b790;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 8px;
+        }
+        strong {
+            color: #c58a46;
+            font-weight: 700;
+        }
+
+        /* Estilos para celulares */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em; /* Reducir tamaño del título principal */
+            }
+            h2 {
+                font-size: 1.1em; /* Reducir tamaño de subtítulos */
+            }
+            .invitation {
+                padding: 15px; /* Reducir el espacio interior */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <button class="open-button" id="openBtn">Ver Invitación</button>
+        <div class="envelope">
+            <div class="flap"></div>
+        </div>
+        <div class="invitation">
+            <h2>La familia <strong>Sánchez Calleja</strong> tiene el honor de invitarte</h2>
+            <h2>a la celebración anual en honor a la</h2>
+            <h1>Virgen de Juquila</h1>
+            <p>Acompáñanos en familia a dar gracias y festejar a nuestra amada Virgen de Juquila.</p>
+            <div class="details">
+                <p><strong>Fecha:</strong> 6 de diciembre</p>
+                <p><strong>Recorrido de Calenda:</strong> A las <strong>6:00 PM</strong>, recorreremos las calles de la localidad.</p>
+                <p><strong>Santa Misa:</strong> A las <strong>7:00 PM</strong> en casa de la familia anfitriona.</p>
+            </div>
+            <p>Esperamos contar con tu presencia para compartir este día de fe y alegría.</p>
+            <p><em>"Madre querida, Virgen de Juquila, ruega por nosotros."</em></p>
+        </div>
+    </div>
+    <script>
+        document.getElementById('openBtn').addEventListener('click', function() {
+            document.getElementById('envelopeWrapper').classList.add('open');
+        });
+    </script>
+</body>
+</html>
